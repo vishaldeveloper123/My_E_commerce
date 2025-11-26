@@ -5,30 +5,26 @@ import GetData from "../Component/GetData";
 
 import { ImageDetailsContext } from "../Store/ImageDetailsStore";
 
+const Header = () => {
+  const { handleUploadData, upLoadImage, Access, ShowGetData } =
+    useContext(ImageDetailsContext);
 
+  const [ActivePage, setActivePage] = useState("Home");
 
-const Header = () =>{
-
-  const  {handleUploadData,upLoadImage,Access,ShowGetData} = useContext(ImageDetailsContext);
-   
-
-   const [ActivePage, setActivePage] = useState("Home");
-   
-   const ClickHome = () => {
+  const ClickHome = () => {
     setActivePage("Home");
   };
-  const ClickDetails = () => {
-    setActivePage("ImgDetails");
+  const ClickOrderList = () => {
+    setActivePage("OrderList");
   };
 
-  const ClickGetData = () => {
-    setActivePage("GetData");
+  const ClickUploadData = () => {
+    setActivePage("UploadData");
   };
 
- return (
-  
-   <div>
-     <header className="p-3 bg-dark text-white fixed-top ">
+  return (
+    <div>
+      <header className="p-3 bg-dark text-white fixed-top ">
         <div className="container">
           <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
             <ul className="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
@@ -44,55 +40,58 @@ const Header = () =>{
                   Home
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={ClickDetails}
-                  className={`nav-link px-2 text-secondary ${
-                    ActivePage === "ImgDetails"
-                      ? "text-warning fw-bold"
-                      : "text-white"
-                  }`}
-                >
-                  Details
-                </button>
-              </li>
+             
 
               <li>
                 <button
-                  onClick={ClickGetData}
+                  onClick={ClickOrderList}
                   className={`nav-link px-2 text-secondary ${
-                    ActivePage === "GetData"
+                    ActivePage === "OrderList"
                       ? "text-warning fw-bold"
                       : "text-white"
                   }`}
                 >
-                  Get-Data
+                  Order-list
+                </button>
+              </li>
+               <li>
+                <button
+                  onClick={ClickUploadData}
+                  className={`nav-link px-2 text-secondary ${
+                    ActivePage === "UploadData"
+                      ? "text-warning fw-bold"
+                      : "text-white"
+                  }`}
+                >
+                 Upload
                 </button>
               </li>
             </ul>
           </div>
         </div>
       </header>
-      
-    
 
       <div className="conatiner-fluid py-3">
         <div className="text-center">
           {(ActivePage === "Home" && (
-            <ImgHome UploadData={handleUploadData} />
+            // <ImgHome UploadData={handleUploadData} />
+            <ImgDetails showupLoadImageData={upLoadImage} GetAccess={Access} />
           )) ||
-            (ActivePage === "ImgDetails" && (
-              <ImgDetails
-                showupLoadImageData={upLoadImage}
-                GetAccess={Access}
-              />
+            (ActivePage === "OrderList" && (
+              // <ImgDetails
+              //   showupLoadImageData={upLoadImage}
+              //   GetAccess={Access}
+              // />
+              <GetData Customer={ShowGetData} />
             )) ||
-            (ActivePage === "GetData" && <GetData Customer={ShowGetData} />)}
+            (ActivePage === "UploadData" && (
+              //  <GetData Customer={ShowGetData} />
+              <ImgHome UploadData={handleUploadData} />
+              
+            ))}
         </div>
       </div>
-   </div>
-
- )
-
-}
-export default Header ;
+    </div>
+  );
+};
+export default Header;
