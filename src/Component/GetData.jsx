@@ -21,8 +21,8 @@ const GetData = ({ Customer }) => {
             {Customer.map((cust, index) => (
               <tr key={index}>
                 <td>{cust.ShirtName}</td>
-                <td>{cust.ShirtSize}</td>
                 <td>{cust.ShirtPrc}</td>
+                <td>{cust.ShirtSize}</td>
                 <td>{cust.CustName}</td>
                 <td>{cust.CustCont}</td>
                 <td>{cust.CustAdd}</td>
